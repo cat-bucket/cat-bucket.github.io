@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>物理答案（纯净单页版）</title>
+<style>
+    /* 严格定义 A4 页面与打印边距 */
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+    
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        -webkit-print-color-adjust: exact; /* 确保打印时保留背景色 */
+        print-color-adjust: exact;
+    }
+
+    /* A4 纸张大小模拟 */
+    .page {
+        width: 210mm;
+        height: 297mm;
+        background-color: #ffffff;
+        padding: 15mm 18mm;
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* 标题 */
+    .header {
+        text-align: center;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #2c3e50;
+    }
+
+    .header h1 {
+        font-size: 24px;
+        color: #2c3e50;
+        letter-spacing: 4px;
+        font-weight: 600;
+    }
+
+    /* 模块标题 */
+    .section-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: #34495e;
+        margin: 15px 0 10px 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .section-title::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 16px;
+        background-color: #3498db;
+        margin-right: 8px;
+        border-radius: 2px;
+    }
+
+    /* 选择题网格 */
+    .grid-choice {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .choice-item {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 10px;
+        text-align: center;
+        font-size: 15px;
+        color: #2c3e50;
+        transition: all 0.2s;
+    }
+
+    .choice-item strong {
+        font-size: 18px;
+        color: #e74c3c;
+        margin-left: 5px;
+    }
+
+    /* 填空/实验题网格 */
+    .grid-fill {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .fill-item {
+        background: #fdfdfd;
+        border-left: 3px solid #3498db;
+        padding: 8px 12px;
+        font-size: 14px;
+        color: #333;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .fill-item .num {
+        font-weight: bold;
+        color: #7f8c8d;
+        margin-right: 5px;
+    }
+
+    /* 计算题区块 */
+    .calc-item {
+        margin-bottom: 12px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 12px 15px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .calc-item .num {
+        font-weight: bold;
+        color: #2c3e50;
+        font-size: 15px;
+        margin-right: 8px;
+    }
+
+    /* 公式字体与样式 */
+    .math {
+        font-family: "Cambria Math", "Times New Roman", serif;
+        font-style: italic;
+        font-size: 15px;
+    }
+
+    /* 下划线填空线 */
+    .blank {
+        display: inline-block;
+        min-width: 30px;
+        border-bottom: 1px solid #999;
+        text-align: center;
+        margin: 0 4px;
+    }
+
+    /* 两列布局用于计算题，节省空间 */
+    .calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    /* 跨列 */
+    .full-width {
+        grid-column: span 2;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <h1>物理答案速查表</h1>
+    </div>
+
+    <!-- 选择题区 -->
+    <div class="section-title">选择题</div>
+    <div class="grid-choice">
+        <div class="choice-item">1. <strong>D</strong></div>
+        <div class="choice-item">2. <strong>B</strong></div>
+        <div class="choice-item">3. <strong>A</strong></div>
+        <div class="choice-item">4. <strong>D</strong></div>
+        <div class="choice-item">5. <strong>BC</strong></div>
+        <div class="choice-item">6. <strong>AB</strong></div>
+        <div class="choice-item">7. <strong>AD</strong></div>
+        <div class="choice-item">8. <strong>BC</strong></div>
+    </div>
+
+    <!-- 填空/实验题区 -->
+    <div class="section-title">填空与实验题</div>
+    <div class="grid-fill">
+        <div class="fill-item"><span class="num">9.</span> 42.40 ； 6.712 ~ 6.714</div>
+        <div class="fill-item"><span class="num">10.</span> 向左 ； 小于</div>
+        <div class="fill-item"><span class="num">11.</span> 东西 ； 向右</div>
+        <div class="fill-item"><span class="num">12.</span> S ； T ； ADC ； 偏大</div>
+        <div class="fill-item full-width" style="grid-column: span 2;">
+            <span class="num">13.</span> 0.26 ； 1 ； <span class="math">E<sub>A</sub> / I<sub>B</sub></span> ； A ； E ； G
+        </div>
+    </div>
+
+    <!-- 计算题区 -->
+    <div class="section-title">计算题</div>
+    <div class="calc-grid">
+        
+        <div class="calc-item full-width">
+            <span class="num">14.</span> 
+            （1）300 V； 
+            （2）300 V； 
+            （3）<span class="math">1 &times; 10<sup>4</sup> V/m</span>，方向沿 BC 中垂线由 A 指向 BC 中点
+        </div>
+
+        <div class="calc-item">
+            <span class="num">15.</span> 
+            （1）<span class="math">g sin&theta; + B<sup>2</sup>L<sup>2</sup>v / (2mR)</span>；<br>
+            （2）<span class="math">2qR / (BL)</span>；<br>
+            （3）<span class="math">(1/4)mv<sup>2</sup> - mgqR sin&theta; / (BL)</span>
+        </div>
+
+        <div class="calc-item">
+            <span class="num">16.</span> 
+            （1）<span class="math">mv<sub>0</sub> / (eR)</span>；<br>
+            （2）<span class="math">(8/3)d</span>；<br>
+            （3）<span class="math">(2/3)d</span> ； <span class="math">(3d)/(2v<sub>0</sub>) + (53&pi;d)/(180v<sub>0</sub>)</span>
+        </div>
+
+        <div class="calc-item full-width">
+            <span class="num">17.</span> 
+            （1）<span class="math">s = 2mRv<sub>0</sub> / (B<sup>2</sup>L<sup>2</sup>)</span> ； 
+            （2）<span class="math">Q<sub>a</sub> = (26/27)mv<sub>0</sub><sup>2</sup></span>
+        </div>
+
+    </div>
+</div>
+
+</body>
+  </html>
